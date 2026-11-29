@@ -1,0 +1,129 @@
+from bank import create_account, check_balance, deposit_money, withdraw_money, transfer_money, view_all_accounts, transaction_history
+from database import create_connection
+
+conn = create_connection()
+
+if conn is None:
+    print("Program Cannot Start Without Database Connection!")
+    exit()
+
+cursor = conn.cursor()
+
+
+
+
+# Store customer accounts
+
+
+
+
+
+def main_menu():
+
+    print("\n================================")
+    print("     BANK MANAGEMENT SYSTEM")
+    print("================================")
+
+    print("1. Create Account")
+    print("2. Check Balance")
+    print("3. Deposit Money")
+    print("4. Withdraw Money")
+    print("5. Transfer Money")
+    print("6. View All Accounts")
+    print("7. Transaction History")
+    print("8. Exit")
+
+    # Get Valid Amount from User
+def get_amount(prompt):
+
+    try:
+        amount = float(input(prompt))
+        return amount
+
+    except ValueError:
+        print("Invalid Amount! Please Enter Numbers Only.")
+        return None
+
+
+while True:
+
+    main_menu()
+
+    try:
+        choice = int(input("\nEnter your choice: "))
+
+    except ValueError:
+        print("Invalid Input! Please Enter a Number.")
+        continue
+
+    if choice == 1:
+
+        name = input("Enter Customer Name: ")
+
+        if not name.strip():
+            print("Customer Name Cannot Be Empty!")
+            continue
+
+        account_number = input("Enter Account Number: ")
+
+        if not account_number.strip():
+            print("Account Number Cannot Be Empty!")
+            continue
+
+        balance = get_amount("Enter Opening Balance: ")
+
+        if balance is not None:
+            create_account(conn, cursor, name, account_number, balance)
+    elif choice == 2:
+
+        acc_no = input("Enter Account Number: ")
+
+        check_balance(cursor, acc_no)
+
+    elif choice == 3:
+        acc_no = input("Enter Account Number: ")
+
+        amount = get_amount("Enter Deposit Amount: ")
+
+        if amount is not None:
+            deposit_money(conn, cursor, acc_no, amount)
+
+    elif choice == 4:
+
+        acc_no = input("Enter Account Number: ")
+
+        amount = get_amount("Enter Withdrawal Amount: ")
+
+        if amount is not None:
+            withdraw_money(conn, cursor, acc_no, amount)
+    
+    elif choice == 5:
+
+        sender = input("Enter Sender Account Number: ")
+        receiver = input("Enter Receiver Account Number: ")
+
+        amount = get_amount("Enter Transfer Amount: ")
+
+        if amount is not None:
+            transfer_money(conn, cursor, sender, receiver, amount)
+        
+    elif choice == 6:
+
+        view_all_accounts(cursor)
+    
+    elif choice == 7:
+
+        acc_no = input("Enter Account Number: ")
+
+        transaction_history(cursor, acc_no)
+
+    elif choice == 8:
+        print("Thank you for using Bank Management System!")
+
+        cursor.close()
+        conn.close()
+
+        break
+
+    else:
+        print("Invalid Choice! Please select 1 to 8.")
