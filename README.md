@@ -53,3 +53,4 @@ Python Learning Project
 ## Project Screenshot
 
 ![Bank Management System](bank-menu.png)
+![Bank Management System](./bank-menu.png)
