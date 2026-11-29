@@ -49,3 +49,7 @@ Bank Management System/
 ## Author
 
 Python Learning Project
+
+## Project Screenshot
+
+![Bank Management System](screenshots/Screenshot 2026-11-29 233325.png)
