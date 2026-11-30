@@ -1,5 +1,10 @@
 from bank import create_account, check_balance, deposit_money, withdraw_money, transfer_money, view_all_accounts, transaction_history
 from database import create_connection
+from login import login
+
+if not login():
+    print("Access Denied!")
+    exit()
 
 conn = create_connection()
 
