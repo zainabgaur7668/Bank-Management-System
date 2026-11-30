@@ -12,15 +12,24 @@ A console-based Bank Management System built using Python and MySQL.
 - Transfer Money
 - View All Bank Accounts
 - View Transaction History
+- Search Account
+- Update Customer Details
+- Admin Login with Bcrypt Password Hashing
+- Change Password
+- Admin Dashboard
+- Export Transaction History to CSV
+- Monthly Bank Report
+- Account Interest Calculator
 - Input Validation
 - Database Transaction Safety
-- MySQL Database Integration
 
 ## Technologies Used
 
 - Python
 - MySQL
 - MySQL Connector/Python
+- Bcrypt
+- Git & GitHub
 
 ## Project Structure
 
@@ -39,7 +48,7 @@ Bank Management System/
 3. Create the bank_management database.
 4. Install MySQL Connector:
 
-   pip install mysql-connector-python
+   pip install -r requirements.txt
 
 5. Configure database credentials in database.py.
 6. Run the project:
