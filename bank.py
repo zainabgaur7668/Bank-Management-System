@@ -351,7 +351,7 @@ def search_account(cursor, account_number):
         print("Account Not Found!")
 
 
-        # Update Customer Details
+# Update Customer Details
 def update_customer(conn, cursor, account_number, new_name):
 
     if not new_name.strip():
@@ -374,3 +374,40 @@ def update_customer(conn, cursor, account_number, new_name):
 
     else:
         print("Account Not Found!")
+
+def admin_dashboard(cursor):
+
+    # Total Accounts
+    cursor.execute("SELECT COUNT(*) FROM accounts")
+    total_accounts = cursor.fetchone()[0]
+
+    # Total Bank Balance
+    cursor.execute("SELECT SUM(balance) FROM accounts")
+    total_balance = cursor.fetchone()[0] or 0
+
+    # Total Transactions
+    cursor.execute("SELECT COUNT(*) FROM transactions")
+    total_transactions = cursor.fetchone()[0]
+
+    # Total Deposits
+    cursor.execute("""
+        SELECT SUM(amount) FROM transactions
+        WHERE transaction_type = 'Deposit'
+    """)
+    total_deposits = cursor.fetchone()[0] or 0
+
+    # Total Withdrawals
+    cursor.execute("""
+        SELECT SUM(amount) FROM transactions
+        WHERE transaction_type = 'Withdrawal'
+    """)
+    total_withdrawals = cursor.fetchone()[0] or 0
+
+    # Display Dashboard
+    print("\n========== ADMIN DASHBOARD ==========")
+    print("Total Accounts:", total_accounts)
+    print("Total Bank Balance: ₹", total_balance)
+    print("Total Transactions:", total_transactions)
+    print("Total Deposits: ₹", total_deposits)
+    print("Total Withdrawals: ₹", total_withdrawals)
+    print("=====================================")

@@ -7,7 +7,8 @@ from bank import (
     view_all_accounts,
     transaction_history,
     search_account,
-    update_customer
+    update_customer,
+    admin_dashboard
 )
 
 from database import create_connection
@@ -48,6 +49,7 @@ def main_menu():
     print("9. Search Account")
     print("10. Update Customer Details")
     print("11. Change Password")
+    print("12. Admin Dashboard")
 
 
 # Get Valid Amount from User
@@ -167,8 +169,12 @@ while True:
 
         change_password(conn, cursor)
 
+    elif choice == 12:
+
+        admin_dashboard(cursor)
+
     else:
 
-        print("Invalid Choice! Please select 1 to 11.")
+        print("Invalid Choice! Please select 1 to 12.")
 
     
