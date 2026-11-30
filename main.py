@@ -191,6 +191,6 @@ while True:
         calculate_interest(cursor)
     else:
 
-        print("Invalid Choice! Please select 1 to 12.")
+        print("Invalid Choice! Please select 1 to 15.")
 
     
