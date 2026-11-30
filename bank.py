@@ -349,3 +349,28 @@ def search_account(cursor, account_number):
 
     else:
         print("Account Not Found!")
+
+
+        # Update Customer Details
+def update_customer(conn, cursor, account_number, new_name):
+
+    if not new_name.strip():
+        print("Customer Name Cannot Be Empty!")
+        return
+
+    cursor.execute(
+        """
+        UPDATE accounts
+        SET customer_name = %s
+        WHERE account_number = %s
+        """,
+        (new_name, account_number)
+    )
+
+    if cursor.rowcount > 0:
+        conn.commit()
+        print("Customer Details Updated Successfully!")
+        print("New Customer Name:", new_name)
+
+    else:
+        print("Account Not Found!")

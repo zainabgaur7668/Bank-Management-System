@@ -7,7 +7,8 @@ from bank import (
     transfer_money,
     view_all_accounts,
     transaction_history,
-    search_account
+    search_account,
+    update_customer
 )
 
 from database import create_connection
@@ -46,6 +47,7 @@ def main_menu():
     print("7. Transaction History")
     print("8. Exit")
     print("9. Search Account")
+    print("10. Update Customer Details")
 
 
 # Get Valid Amount from User
@@ -153,6 +155,14 @@ while True:
         acc_no = input("Enter Account Number to Search: ")
         search_account(cursor, acc_no)
 
+    # Update Customer Details
+    elif choice == 10:
+
+        acc_no = input("Enter Account Number: ")
+        new_name = input("Enter New Customer Name: ")
+
+        update_customer(conn, cursor, acc_no, new_name)
+
     else:
 
-        print("Invalid Choice! Please select 1 to 9.")
+        print("Invalid Choice! Please select 1 to 10.")
