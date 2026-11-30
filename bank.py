@@ -1,6 +1,8 @@
 
 from mysql.connector import IntegrityError
 
+import csv
+
 
 # Bank Account Class
 class BankAccount:
@@ -411,3 +413,36 @@ def admin_dashboard(cursor):
     print("Total Deposits: ₹", total_deposits)
     print("Total Withdrawals: ₹", total_withdrawals)
     print("=====================================")
+
+
+# Export Transaction History to CSV
+def export_transactions(cursor):
+
+    cursor.execute("""
+        SELECT transaction_date, account_number,
+               transaction_type, amount
+        FROM transactions
+        ORDER BY transaction_date DESC
+    """)
+
+    transactions = cursor.fetchall()
+
+    if not transactions:
+        print("No Transactions Found!")
+        return
+
+    with open("transaction_history.csv", "w", newline="") as file:
+
+        writer = csv.writer(file)
+
+        writer.writerow([
+            "Date",
+            "Account Number",
+            "Transaction Type",
+            "Amount"
+        ])
+
+        writer.writerows(transactions)
+
+    print("Transaction History Exported Successfully!")
+    print("File Name: transaction_history.csv")

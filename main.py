@@ -8,7 +8,8 @@ from bank import (
     transaction_history,
     search_account,
     update_customer,
-    admin_dashboard
+    admin_dashboard,
+    export_transactions
 )
 
 from database import create_connection
@@ -50,6 +51,7 @@ def main_menu():
     print("10. Update Customer Details")
     print("11. Change Password")
     print("12. Admin Dashboard")
+    print("13. Export Transaction History to CSV")
 
 
 # Get Valid Amount from User
@@ -173,6 +175,9 @@ while True:
 
         admin_dashboard(cursor)
 
+    elif choice == 13:
+
+        export_transactions(cursor)
     else:
 
         print("Invalid Choice! Please select 1 to 12.")
