@@ -10,7 +10,8 @@ from bank import (
     update_customer,
     admin_dashboard,
     export_transactions,
-    monthly_bank_report
+    monthly_bank_report,
+    calculate_interest
 )
 
 from database import create_connection
@@ -54,6 +55,7 @@ def main_menu():
     print("12. Admin Dashboard")
     print("13. Export Transaction History to CSV")
     print("14. Monthly Bank Report")
+    print("15. Calculate Account Interest")
 
 
 # Get Valid Amount from User
@@ -183,6 +185,10 @@ while True:
 
     elif choice == 14:
         monthly_bank_report(cursor)
+
+
+    elif choice == 15:
+        calculate_interest(cursor)
     else:
 
         print("Invalid Choice! Please select 1 to 12.")

@@ -476,3 +476,33 @@ def monthly_bank_report(cursor):
         print("Total Amount: ₹", row[2])
 
     print("===================================")
+
+
+    # Savings Account Interest Calculator
+def calculate_interest(cursor):
+
+    account_number = input("Enter Account Number: ")
+
+    cursor.execute(
+        "SELECT balance FROM accounts WHERE account_number = %s",
+        (account_number,)
+    )
+
+    result = cursor.fetchone()
+
+    if not result:
+        print("Account Not Found!")
+        return
+
+    balance = float(result[0])
+
+    interest_rate = 4  # Annual interest rate: 4%
+
+    interest = (balance * interest_rate) / 100
+
+    print("\n======= INTEREST DETAILS =======")
+    print("Account Number:", account_number)
+    print("Current Balance: ₹", balance)
+    print("Annual Interest Rate:", interest_rate, "%")
+    print("Annual Interest: ₹", round(interest, 2))
+    print("================================")
