@@ -11,7 +11,6 @@ class BankAccount:
         self.balance = balance
 
     def display_details(self):
-
         print("\n----- ACCOUNT CREATED SUCCESSFULLY -----")
         print("Customer Name:", self.name)
         print("Account Number:", self.account_number)
@@ -39,7 +38,6 @@ def create_account(conn, cursor, name, account_number, balance):
 
     account = BankAccount(name, account_number, balance)
 
-      
     sql = """
     INSERT INTO accounts (customer_name, account_number, balance)
     VALUES (%s, %s, %s)
@@ -53,12 +51,13 @@ def create_account(conn, cursor, name, account_number, balance):
 
         print("\nAccount Created Successfully!")
         print("Account Saved in MySQL Database!")
-
         account.display_details()
 
     except IntegrityError:
         conn.rollback()
         print("Account Number Already Exists!")
+
+
 # Check Account Balance
 def check_balance(cursor, account_number):
 
@@ -69,16 +68,13 @@ def check_balance(cursor, account_number):
     """
 
     cursor.execute(sql, (account_number,))
-
     result = cursor.fetchone()
 
     if result:
-
         print("\n----- ACCOUNT DETAILS -----")
         print("Customer Name:", result[0])
         print("Account Number:", result[1])
         print("Available Balance:", result[2])
-
     else:
         print("Account Not Found!")
 
@@ -130,7 +126,6 @@ def deposit_money(conn, cursor, account_number, amount):
         )
 
         new_balance = cursor.fetchone()[0]
-
         print("New Balance:", new_balance)
 
     except Exception as e:
@@ -138,8 +133,6 @@ def deposit_money(conn, cursor, account_number, amount):
         print("Deposit Failed:", e)
 
 
-
-    
 # Withdraw Money
 def withdraw_money(conn, cursor, account_number, amount):
 
@@ -193,7 +186,6 @@ def withdraw_money(conn, cursor, account_number, amount):
         )
 
         new_balance = cursor.fetchone()[0]
-
         print("Remaining Balance:", new_balance)
 
     except Exception as e:
@@ -201,9 +193,6 @@ def withdraw_money(conn, cursor, account_number, amount):
         print("Withdrawal Failed:", e)
 
 
-
-
-    
 # Transfer Money
 def transfer_money(conn, cursor, sender, receiver, amount):
 
@@ -279,13 +268,11 @@ def transfer_money(conn, cursor, sender, receiver, amount):
         )
 
         conn.commit()
-
         print("\nMoney Transferred Successfully!")
 
     except Exception as e:
         conn.rollback()
         print("Transfer Failed:", e)
-
 
 
 # View All Bank Accounts
@@ -298,11 +285,9 @@ def view_all_accounts(cursor):
     results = cursor.fetchall()
 
     if results:
-
         print("\n========== ALL BANK ACCOUNTS ==========")
 
         for account in results:
-
             print("--------------------------------")
             print("Customer Name:", account[0])
             print("Account Number:", account[1])
@@ -330,11 +315,9 @@ def transaction_history(cursor, account_number):
     results = cursor.fetchall()
 
     if results:
-
         print("\n========== TRANSACTION HISTORY ==========")
 
         for transaction in results:
-
             print("--------------------------------")
             print("Date:", transaction[0])
             print("Transaction Type:", transaction[1])
@@ -344,3 +327,25 @@ def transaction_history(cursor, account_number):
 
     else:
         print("No Transactions Found!")
+
+
+# Search Account
+def search_account(cursor, account_number):
+
+    query = """
+    SELECT customer_name, account_number, balance
+    FROM accounts
+    WHERE account_number = %s
+    """
+
+    cursor.execute(query, (account_number,))
+    account = cursor.fetchone()
+
+    if account:
+        print("\n----- ACCOUNT FOUND -----")
+        print("Customer Name:", account[0])
+        print("Account Number:", account[1])
+        print("Balance:", account[2])
+
+    else:
+        print("Account Not Found!")
