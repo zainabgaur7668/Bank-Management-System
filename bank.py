@@ -446,3 +446,33 @@ def export_transactions(cursor):
 
     print("Transaction History Exported Successfully!")
     print("File Name: transaction_history.csv")
+
+
+    # Monthly Bank Report
+def monthly_bank_report(cursor):
+
+    cursor.execute("""
+        SELECT 
+            DATE_FORMAT(transaction_date, '%Y-%m') AS month,
+            transaction_type,
+            SUM(amount)
+        FROM transactions
+        GROUP BY month, transaction_type
+        ORDER BY month DESC
+    """)
+
+    results = cursor.fetchall()
+
+    print("\n======= MONTHLY BANK REPORT =======")
+
+    if not results:
+        print("No Transactions Found!")
+        return
+
+    for row in results:
+        print("--------------------------------")
+        print("Month:", row[0])
+        print("Transaction Type:", row[1])
+        print("Total Amount: ₹", row[2])
+
+    print("===================================")
