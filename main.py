@@ -1,4 +1,3 @@
-
 from bank import (
     create_account,
     check_balance,
@@ -12,13 +11,7 @@ from bank import (
 )
 
 from database import create_connection
-from login import login
-
-
-# Login System
-if not login():
-    print("Access Denied!")
-    exit()
+from login import login, change_password
 
 
 # Database Connection
@@ -31,6 +24,12 @@ if conn is None:
 cursor = conn.cursor()
 
 
+# Login System
+if not login(cursor):
+    print("Access Denied!")
+    cursor.close()
+    conn.close()
+    exit()
 # Main Menu
 def main_menu():
 
@@ -48,6 +47,7 @@ def main_menu():
     print("8. Exit")
     print("9. Search Account")
     print("10. Update Customer Details")
+    print("11. Change Password")
 
 
 # Get Valid Amount from User
@@ -163,6 +163,12 @@ while True:
 
         update_customer(conn, cursor, acc_no, new_name)
 
+    elif choice == 11:
+
+        change_password(conn, cursor)
+
     else:
 
-        print("Invalid Choice! Please select 1 to 10.")
+        print("Invalid Choice! Please select 1 to 11.")
+
+    
