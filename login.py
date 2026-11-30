@@ -1,5 +1,8 @@
 
-def login(cursor):
+import bcrypt
+
+
+def login(conn, cursor):
 
     attempts = 0
 
@@ -15,16 +18,37 @@ def login(cursor):
 
         result = cursor.fetchone()
 
-        if result and password == result[0]:
+        if result:
 
-            print("Login Successful!")
-            return True
+            saved_password = result[0]
 
-        else:
-            attempts += 1
+            if saved_password.startswith("$2b$"):
+                password_match = bcrypt.checkpw(
+                    password.encode("utf-8"),
+                    saved_password.encode("utf-8")
+                )
+            else:
+                password_match = password == saved_password
 
-            print("Invalid Username or Password!")
-            print("Attempts Left:", 3 - attempts)
+                if password_match:
+                    hashed_password = bcrypt.hashpw(
+                        password.encode("utf-8"),
+                        bcrypt.gensalt()
+                    ).decode("utf-8")
+
+                    cursor.execute(
+                        "UPDATE admin_users SET password = %s WHERE username = %s",
+                        (hashed_password, username)
+                    )
+                    conn.commit()
+
+            if password_match:
+                print("Login Successful!")
+                return True
+
+        attempts += 1
+        print("Invalid Username or Password!")
+        print("Attempts Left:", 3 - attempts)
 
     print("Maximum Attempts Reached!")
     return False
@@ -42,8 +66,22 @@ def change_password(conn, cursor):
 
     result = cursor.fetchone()
 
-    if not result or old_password != result[0]:
-        print("Incorrect Username or Old Password!")
+    if not result:
+        print("User Not Found!")
+        return
+
+    saved_password = result[0]
+
+    if saved_password.startswith("$2b$"):
+        password_match = bcrypt.checkpw(
+            old_password.encode("utf-8"),
+            saved_password.encode("utf-8")
+        )
+    else:
+        password_match = old_password == saved_password
+
+    if not password_match:
+        print("Incorrect Old Password!")
         return
 
     new_password = input("Enter New Password: ")
@@ -52,9 +90,14 @@ def change_password(conn, cursor):
         print("Password Cannot Be Empty!")
         return
 
+    hashed_password = bcrypt.hashpw(
+        new_password.encode("utf-8"),
+        bcrypt.gensalt()
+    ).decode("utf-8")
+
     cursor.execute(
         "UPDATE admin_users SET password = %s WHERE username = %s",
-        (new_password, username)
+        (hashed_password, username)
     )
 
     conn.commit()

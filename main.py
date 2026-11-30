@@ -25,7 +25,7 @@ cursor = conn.cursor()
 
 
 # Login System
-if not login(cursor):
+if not login(conn,cursor):
     print("Access Denied!")
     cursor.close()
     conn.close()
